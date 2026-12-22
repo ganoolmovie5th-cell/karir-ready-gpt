@@ -1,5 +1,6 @@
 import "./style.css";
 import { brand, wedding } from "./core";
+import { Analytics } from "@vercel/analytics/next";
 export const metadata = {
   title:
     brand +
@@ -13,7 +14,10 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body className={wedding ? "wedding" : "career"}>{children}</body>
+      <body className={wedding ? "wedding" : "career"}>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
