@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint app components",
     "test": "node --test tests.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:contracts": "playwright test --project=contracts",
+    "test:e2e": "PW_LOCAL_STACK=1 playwright test --project=chromium-1440 --project=chromium-768 --project=chromium-390"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
@@ -22,6 +24,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "26.6.6",
     "@types/react": "19.3.4",
