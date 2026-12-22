@@ -388,7 +388,10 @@ export default function Page() {
                   password: String(b.get("password")),
                 };
                 const r = b.get("signup")
-                  ? await auth.signUp(creds)
+                  ? await auth.signUp({
+                      ...creds,
+                      options: { emailRedirectTo: location.origin + "/" },
+                    })
                   : await auth.signInWithPassword(creds);
                 if (r.error) throw r.error;
                 if (!r.data.session)

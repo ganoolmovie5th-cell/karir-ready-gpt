@@ -1,6 +1,6 @@
 # Deployment Vercel
 
-1. Siapkan proyek Supabase baru khusus aplikasi ini. Jangan gunakan database yang sama untuk kedua produk. Jalankan seluruh `supabase/migrations/001_store.sql` sekali di SQL Editor. Pastikan bucket proofs privat dan media publik. Jangan menambahkan kebijakan tulis langsung bagi pengguna.
+1. Gunakan proyek Free bersama janjikita-karirready. Auth dipakai bersama. Jalankan kedua migrasi dari masing-masing repo hanya sekali, 001 untuk JanjiKita dan 002 untuk KarirReady. Jangan gunakan versi lama KarirReady dengan proyek bersama. Kunci server dapat mengakses kedua aplikasi. Batasi ke server produksi tepercaya. Izinkan kedua origin HTTPS di Auth > URL Configuration. Jalankan seluruh `supabase/migrations/002_cv_store.sql` sekali di SQL Editor. Pastikan bucket cv_proofs privat dan cv_media publik. Jangan menambahkan kebijakan tulis langsung bagi pengguna.
 2. Aktifkan Auth email/password dan konfirmasi email. Konfigurasikan SMTP, batas percobaan login, Site URL dan redirect yang sesuai dengan domain deployment. Gunakan proyek terpisah untuk staging.
 3. Isi variabel berikut di .env.local untuk pengembangan dan di Environment Variables proyek Vercel untuk deployment. Jangan menyimpan berkas rahasia dalam Git.
 
@@ -17,7 +17,7 @@
 
 ```sql
 update auth.users
-set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"cv_role":"admin"}'::jsonb
 where id = '<UUID_OPERATOR>'::uuid;
 ```
 

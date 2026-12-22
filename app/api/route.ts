@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   });
   const limit = async (key: string, cap: number, seconds = 60) =>
     check(
-      await db.rpc("allow_request", {
+      await db.rpc("cv_allow_request", {
         bucket: createHash("sha256").update(key).digest("hex"),
         cap,
         seconds,
@@ -35,12 +35,12 @@ export async function POST(req: Request) {
     const b = await req.json();
     const a = z.string().parse(b.action);
     const config = async () =>
-      check(await db.from("config").select().eq("id", 1).single());
+      check(await db.from("cv_config").select().eq("id", 1).single());
     if (a === "price") return ok({ price: (await config()).price });
     if (wedding && (a === "open" || a === "reply")) {
       const d = check(
         await db
-          .from("docs")
+          .from("cv_docs")
           .select("id,data")
           .eq("slug", slug.parse(b.slug))
           .eq("status", "paid")
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
           .parse(b);
         check(
           await db
-            .from("replies")
+            .from("cv_replies")
             .insert({ ...reply, doc: d.id })
             .select("id"),
         );
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
         data: d.data,
         replies: check(
           await db
-            .from("replies")
+            .from("cv_replies")
             .select("name,message")
             .eq("doc", d.id)
             .neq("message", "")
@@ -83,11 +83,11 @@ export async function POST(req: Request) {
     } = await db.auth.getUser(token);
     if (!user) return fail("Login ulang", 401);
     const owner = user.id,
-      admin = user.app_metadata.role === "admin";
+      admin = user.app_metadata.cv_role === "admin";
     if (a === "pdf") {
       const { data } = check(
         await db
-          .from("docs")
+          .from("cv_docs")
           .select("data")
           .eq("owner", owner)
           .eq("id", z.uuid().parse(b.id))
@@ -114,7 +114,7 @@ export async function POST(req: Request) {
         qr,
         docs: check(
           await db
-            .from("docs")
+            .from("cv_docs")
             .select("id,slug,status,data,amount")
             .eq("owner", owner)
             .order("created", { ascending: false }),
@@ -175,7 +175,7 @@ export async function POST(req: Request) {
         )
           return fail("Media tidak valid");
       }
-      const q = db.from("docs");
+      const q = db.from("cv_docs");
       const r = await (
         b.id
           ? q.update(item).eq("owner", owner).eq("id", z.uuid().parse(b.id))
@@ -214,7 +214,7 @@ export async function POST(req: Request) {
       const path = owner + "/" + randomUUID() + "." + ext;
       check(
         await db.storage
-          .from(kind === "proof" ? "proofs" : "media")
+          .from(kind === "proof" ? "cv_proofs" : "cv_media")
           .upload(path, bytes, {
             contentType:
               ext === "mp3"
@@ -228,7 +228,7 @@ export async function POST(req: Request) {
       const id = z.uuid().parse(b.id);
       const doc = check(
         await db
-          .from("docs")
+          .from("cv_docs")
           .select("status")
           .eq("owner", owner)
           .eq("id", id)
@@ -238,7 +238,7 @@ export async function POST(req: Request) {
         return ok({
           guests: check(
             await db
-              .from("replies")
+              .from("cv_replies")
               .select()
               .eq("doc", id)
               .order("created", { ascending: false }),
@@ -257,11 +257,11 @@ export async function POST(req: Request) {
         !media(b.proof)
       )
         return fail("Periksa harga dan status");
-      check(await db.storage.from("proofs").createSignedUrl(b.proof, 30));
+      check(await db.storage.from("cv_proofs").createSignedUrl(b.proof, 30));
       return ok(
         check(
           await db
-            .from("docs")
+            .from("cv_docs")
             .update({ amount, voucher, proof: b.proof, status: "pending" })
             .eq("owner", owner)
             .eq("id", id)
@@ -321,10 +321,10 @@ export async function POST(req: Request) {
         .parse(b.from ?? 0);
       return ok({
         config: await config(),
-        sales: check(await db.rpc("sales")),
+        sales: check(await db.rpc("cv_sales")),
         orders: check(
           await db
-            .from("docs")
+            .from("cv_docs")
             .select("id,owner,amount,status,voucher,created,paid_at")
             .not("proof", "is", null)
             .order("status")
@@ -336,13 +336,13 @@ export async function POST(req: Request) {
     if (a === "proof") {
       const { proof } = check(
         await db
-          .from("docs")
+          .from("cv_docs")
           .select("proof")
           .eq("id", z.uuid().parse(b.id))
           .single(),
       );
       return ok(
-        check(await db.storage.from("proofs").createSignedUrl(proof, 120)),
+        check(await db.storage.from("cv_proofs").createSignedUrl(proof, 120)),
       );
     }
     if (a === "verify") {
@@ -350,7 +350,7 @@ export async function POST(req: Request) {
       return ok(
         check(
           await db
-            .from("docs")
+            .from("cv_docs")
             .update({
               status,
               paid_at: status === "paid" ? new Date().toISOString() : null,
@@ -380,7 +380,7 @@ export async function POST(req: Request) {
       return ok(
         check(
           await db
-            .from("config")
+            .from("cv_config")
             .update(settings)
             .eq("id", 1)
             .select("id")

@@ -74,7 +74,7 @@ test("API rejects unauthenticated, non-admin and over-limit requests", async (t)
   let limited = false;
   t.mock.method(globalThis, "fetch", async (input) => {
     const url = String(input.url || input);
-    if (url.endsWith("/rpc/allow_request")) return Response.json(!limited);
+    if (url.endsWith("/rpc/cv_allow_request")) return Response.json(!limited);
     if (url.endsWith("/auth/v1/user"))
       return Response.json({
         id: "customer",

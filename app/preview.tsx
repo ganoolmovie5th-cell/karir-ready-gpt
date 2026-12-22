@@ -4,7 +4,7 @@ import { themes, wedding, type Fields } from "./core";
 export function asset(key: string) {
   return (
     process.env.NEXT_PUBLIC_SUPABASE_URL +
-    "/storage/v1/object/public/media/" +
+    "/storage/v1/object/public/cv_media/" +
     key
   );
 }
