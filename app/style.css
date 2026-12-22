@@ -1,0 +1,535 @@
+@import "tailwindcss";
+:root {
+  font-family: Arial, sans-serif;
+  color: #112746;
+  background: #f7faff;
+  --accent: #1855db;
+  --muted: #50627a;
+  --panel: white;
+  --line: #dce4ef;
+}
+.wedding {
+  background: #fcf9f1;
+  color: #294837;
+  --accent: #41634f;
+  --muted: #656c60;
+  --line: #e4dfcf;
+  --panel: #fffef9;
+}
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 4% 70px;
+}
+header,
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+.logo {
+  font-weight: 800;
+  font-size: 25px;
+  letter-spacing: -1px;
+  cursor: pointer;
+}
+.logo i,
+i,
+small {
+  color: var(--accent);
+}
+.wedding .logo,
+.wedding h1,
+.wedding h2,
+.wedding .tiles span {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.wedding .logo {
+  font-size: 31px;
+  font-style: italic;
+}
+.wedding small,
+.wedding .logo i {
+  color: #92703d;
+}
+small {
+  font: bold 11px Arial;
+  letter-spacing: 2px;
+}
+button,
+.button {
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.wedding button {
+  border-radius: 30px;
+}
+button:hover,
+.button:hover {
+  filter: brightness(0.92);
+  transform: translateY(-2px);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+button.quiet,
+nav a {
+  background: transparent;
+  color: var(--accent);
+  padding: 9px;
+  font-size: 14px;
+}
+a {
+  text-decoration: underline;
+}
+.hero,
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.hero {
+  min-height: 540px;
+  padding: 30px 0 60px;
+}
+h1 {
+  font-size: clamp(44px, 5.7vw, 78px);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  margin: 23px 0;
+}
+.wedding h1 {
+  font-size: clamp(55px, 6.2vw, 86px);
+  letter-spacing: -0.045em;
+}
+.hero p {
+  max-width: 430px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin: 18px 0;
+}
+.hero button {
+  padding: 16px 28px;
+  font-size: 16px;
+}
+.art {
+  height: 445px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(#cfddff, transparent 70%),
+    radial-gradient(#aec6ff 1px, transparent 1px) 0 0/17px 17px;
+  border-radius: 40px;
+}
+.wedding .art {
+  background: radial-gradient(ellipse, #ded9c6, transparent 70%);
+}
+.card,
+.paper,
+.envelope,
+.badge,
+.seal,
+.pdf {
+  position: absolute;
+  box-shadow: 0 20px 45px #1e30282b;
+}
+.envelope {
+  width: 69%;
+  height: 81%;
+  background: linear-gradient(145deg, #90a58c, #526e59);
+  transform: rotate(-17deg);
+  border: 1px solid #acbaa6;
+}
+.card {
+  background: #fffdf6;
+  width: 62%;
+  height: 88%;
+  outline: 1px solid #c5a571;
+  outline-offset: -12px;
+  transform: rotate(8deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.card h2 {
+  font: italic 49px/0.95 Georgia;
+  text-align: center;
+  margin: 28px 0;
+}
+.card i {
+  font-size: 32px;
+  color: #ac894c;
+}
+.sprig {
+  position: absolute;
+  width: 42%;
+  left: -5%;
+  top: -4%;
+  color: #728569;
+  transform: rotate(80deg);
+  pointer-events: none;
+}
+.card svg:last-child {
+  inset: auto -5% -4% auto;
+  transform: rotate(260deg);
+}
+.seal {
+  bottom: 12%;
+  left: 10%;
+  border-radius: 100%;
+  background: linear-gradient(45deg, #987038, #e6c68a);
+  border: 5px double #bd985e;
+  color: #fff0bc;
+  font: italic 38px Georgia;
+  padding: 5px 18px;
+}
+.paper {
+  width: 66%;
+  background: white;
+  transform: rotate(6deg);
+  padding: 8%;
+  border-top: 7px solid #235ace;
+  font-size: 12px;
+}
+.paper strong {
+  font-size: 24px;
+}
+.paper div {
+  margin-top: 14px;
+}
+.paper hr {
+  border: 2px solid #e1e8f3;
+  margin: 6px 0;
+}
+.paper hr:last-child {
+  width: 64%;
+}
+.badge,
+.pdf {
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: white;
+  font-weight: bold;
+  left: 0;
+  bottom: 20%;
+}
+.badge span {
+  color: #008465;
+}
+.pdf {
+  left: auto;
+  right: 0;
+  top: 15%;
+  bottom: auto;
+  background: #1855db;
+  color: white;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+.tiles button,
+.invite,
+.cv {
+  background: var(--bg, white);
+  color: var(--ink, #173d75);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tiles span {
+  display: block;
+  font-size: 32px;
+  margin: 15px auto;
+}
+.tiles button {
+  padding: 15px 4px;
+  font-size: 12px;
+}
+.t0 {
+  --ink: #2154ae;
+}
+.t1 {
+  --ink: #292828;
+  --bg: #fffefb;
+}
+.t2 {
+  --ink: #00735d;
+}
+.t3 {
+  --ink: #1e304f;
+  font-family: Georgia, serif;
+}
+.t4 {
+  --ink: #553982;
+}
+.wedding .t0 {
+  --bg: #edf1e6;
+  --ink: #315742;
+}
+.wedding .t2 {
+  --bg: #ffeded;
+  --ink: #89394b;
+}
+.wedding .t3 {
+  --bg: #19283d;
+  --ink: #f2dab0;
+}
+.wedding .t4 {
+  --bg: #dfdfbf;
+  --ink: #454e29;
+}
+.t5 {
+  --bg: #9a4837;
+  --ink: #ffeeda;
+}
+.t6 {
+  --bg: #e1eff3;
+  --ink: #284659;
+}
+.t7 {
+  --bg: #f6ebff;
+  --ink: #634877;
+}
+.t8 {
+  --bg: #faebcc;
+  --ink: #765626;
+}
+.t9 {
+  --bg: #24443b;
+  --ink: #eedeb7;
+}
+.split {
+  align-items: start;
+  gap: 24px;
+}
+.panel,
+.cv,
+.invite {
+  padding: clamp(18px, 3vw, 38px);
+  background-color: var(--bg, var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.panel > * + *,
+.invite > * + * {
+  margin-top: 16px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #b4bec6;
+  border-radius: 8px;
+  margin-top: 6px;
+  font-weight: 400;
+  background: white;
+  color: #17273b;
+}
+textarea {
+  min-height: 100px;
+}
+input[type="file"] {
+  height: auto;
+}
+h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: bold;
+}
+h3 {
+  font-weight: bold;
+  font-size: 18px;
+}
+.invite {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 85px 8% 45px;
+  font: 18px/1.6 Georgia;
+}
+.invite small,
+.invite .sprig {
+  color: inherit;
+}
+.invite .sprig {
+  width: 115px;
+  top: -15px;
+  left: -12px;
+  opacity: 0.65;
+}
+.invite h2 {
+  font-size: 44px;
+  font-style: italic;
+}
+.invite em {
+  display: block;
+  font-size: 28px;
+}
+.invite:is(.t1, .t4, .t8) {
+  outline: 1px solid;
+  outline-offset: -12px;
+}
+.invite:is(.t2, .t5, .t7) h2 {
+  font-style: normal;
+}
+.invite:is(.t3, .t6, .t9) h2 {
+  font: 32px Arial;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.invite img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: 100%;
+}
+audio {
+  max-width: 100%;
+  margin-inline: auto;
+}
+.cv {
+  font-size: 14px;
+  min-height: 600px;
+  border-radius: 2px;
+  background: white;
+}
+.cv p,
+.invite p,
+.wrap {
+  white-space: pre-wrap;
+}
+.cv p {
+  color: #24282c;
+  margin: 6px 0;
+}
+.cv h3 {
+  border-bottom: 1px solid;
+  margin: 22px 0 8px;
+  break-after: avoid;
+}
+.cv.t1 h3 {
+  border: none;
+  text-transform: uppercase;
+}
+.cv.t2 h2,
+.cv.t2 > b,
+.cv.t2 > p {
+  text-align: center;
+  display: block;
+}
+.cv.t4 h3 {
+  border: none;
+  border-left: 4px solid;
+  padding-left: 12px;
+}
+.cv small {
+  display: block;
+  margin-top: 50px;
+}
+.notice {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #192e32;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 12px;
+  z-index: 9;
+}
+@media (max-width: 760px) {
+  .hero,
+  .split {
+    display: block;
+  }
+  .art {
+    height: 380px;
+    margin-top: 36px;
+  }
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+  header {
+    gap: 6px;
+  }
+  nav {
+    gap: 4px;
+  }
+  .logo {
+    font-size: 21px;
+  }
+  .hero {
+    padding-top: 12px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+  body.career {
+    background: white;
+  }
+  body.career * {
+    visibility: hidden;
+  }
+  body.career .printable,
+  body.career .printable * {
+    visibility: visible;
+  }
+  .printable {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    font-size: 11pt;
+  }
+  .career main:has(.printable) :is(header, .controls, .notice, nav) {
+    display: none;
+  }
+  .split {
+    display: block;
+  }
+}
+header button.logo {
+  font-size: 25px;
+  padding: 0;
+  color: inherit;
+}
+.wedding header button.logo {
+  font-size: 31px;
+}
