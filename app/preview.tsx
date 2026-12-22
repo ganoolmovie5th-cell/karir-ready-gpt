@@ -67,7 +67,7 @@ function Clock({ date }: { date: number }) {
           " menit · " +
           (s % 60) +
           " detik"
-        : "Waktu acara telah tiba"}
+        : "Hari yang kami nantikan telah tiba"}
     </strong>
   ) : null;
 }
@@ -86,6 +86,18 @@ export function Preview({
     return (
       <article className={"cv t" + i}>
         <h2>{d.name || (en ? "Full name" : "Nama lengkap")}</h2>
+        {!paid &&
+          !d.intro &&
+          !d.experience &&
+          !d.school &&
+          !d.skills &&
+          !d.extra && (
+            <div className="hint">
+              {en
+                ? "Your CV takes shape here as you fill in each section."
+                : "Isi bagian profil, pengalaman, atau pendidikan untuk melihat susunan CV di sini."}
+            </div>
+          )}
         <b>{d.role}</b>
         <p>{d.contact}</p>
         {[
@@ -103,14 +115,14 @@ export function Preview({
               </section>
             ),
         )}
-        {!paid && <small>Preview · KarirReady</small>}
+        {!paid && <small>{en ? "Preview" : "Pratinjau"} · KarirReady</small>}
       </article>
     );
   const date = Date.parse(d.date + ":00" + d.zone);
   return (
     <article className={"invite t" + i}>
       <Sprig />
-      <small>THE WEDDING OF</small>
+      <small>Undangan pernikahan</small>
       <h2>
         {d.name || "Mempelai"}
         <em> & </em>

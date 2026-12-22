@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { Input } from "@/components/ui/input";
 import { brand, wedding, themes, score, type Fields } from "./core";
-import { Hero } from "./hero";
+import { parseVouchers } from "./vouchers";
+import { Hero, Mark } from "./hero";
 import { asset, Preview } from "./preview";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL,
   key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -80,6 +81,14 @@ export default function Page() {
     [letter, cover] = useState(false);
   const en = d.lang === "en",
     t = (a: string, b: string) => (en ? b : a);
+  const [preview, setPreview] = useState(false);
+  const statusName = (status: string) =>
+    ({
+      draft: t("Draf", "Draft"),
+      paid: t("Lunas", "Paid"),
+      pending: t("Menunggu verifikasi", "Awaiting verification"),
+      rejected: t("Bukti ditolak", "Proof rejected"),
+    })[status] || status;
   const current = home?.docs.find((x) => x.id === id);
   const link = origin + "/?u=" + slug + "&to=" + encodeURIComponent(guest);
   const analysis = score(
@@ -88,6 +97,7 @@ export default function Page() {
   );
   function go(v: string) {
     say("");
+    setPreview(false);
     show(v);
     window.scrollTo(0, 0);
   }
@@ -148,6 +158,41 @@ export default function Page() {
   function field(k: string, title: string, type = "text") {
     const props = {
       value: d[k] || "",
+      placeholder: (
+        {
+          name: wedding
+            ? "Nama panggilan"
+            : t(
+                "Nama yang digunakan saat melamar",
+                "Name used on applications",
+              ),
+          partner: "Nama panggilan",
+          place: "Nama gedung, jalan, dan kota",
+          intro: wedding
+            ? "Tulis sapaan singkat untuk para tamu"
+            : t(
+                "Ceritakan bidang keahlian dan pencapaian utamamu.",
+                "Summarize your expertise and key achievements.",
+              ),
+          role: t("Contoh: Analis Data", "Example: Data Analyst"),
+          experience: t(
+            "Jabatan, perusahaan, periode kerja, lalu hasil yang kamu capai.",
+            "Role, company, dates and what you achieved.",
+          ),
+          school: t(
+            "Program studi, institusi, dan tahun kelulusan",
+            "Degree, school and graduation year",
+          ),
+          skills: t(
+            "Pisahkan keahlian dengan koma",
+            "Separate skills with commas",
+          ),
+          job: t(
+            "Tempel tanggung jawab dan kualifikasi dari iklan lowongan. Bagian ini tidak masuk ke PDF.",
+            "Paste the responsibilities and requirements. This text stays out of your PDF.",
+          ),
+        } as Fields
+      )[k],
       onChange: (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
       ) => set({ ...d, [k]: e.target.value }),
@@ -278,6 +323,7 @@ export default function Page() {
               }}
             >
               <h2>Konfirmasi kehadiran</h2>
+              <p>Kabari kami apakah kamu bisa hadir di hari pernikahan kami.</p>
               <Input
                 placeholder="Nama"
                 name="name"
@@ -292,12 +338,15 @@ export default function Page() {
               <textarea
                 name="message"
                 maxLength={600}
-                placeholder="Ucapan (ditampilkan untuk tamu lain)"
+                placeholder="Tulis ucapan untuk kedua mempelai (terlihat oleh tamu lain)"
               />
-              <button disabled={busy}>Kirim RSVP</button>
+              <button disabled={busy}>Kirim konfirmasi</button>
             </form>
             <section className="panel">
-              <h2>Ucapan</h2>
+              <h2>Ucapan untuk mempelai</h2>
+              {!portal.replies.length && (
+                <p>Jadilah yang pertama menyampaikan doa dan ucapan.</p>
+              )}
               {portal.replies.map((x, i) => (
                 <p key={i}>
                   <b>{x.name}</b> · {x.message}
@@ -313,7 +362,7 @@ export default function Page() {
   return (
     <main>
       {notice}
-      <header>
+      <header id="top">
         <button
           className="logo quiet"
           onClick={(e) => {
@@ -321,9 +370,16 @@ export default function Page() {
             go("hero");
           }}
         >
-          <i>{wedding ? "❧ " : "◩ "}</i>
+          <Mark />
           {brand}
         </button>
+        {view === "hero" && (
+          <div className="links">
+            <a href="#templates">{t("Desain", "Designs")}</a>
+            <a href="#steps">{t("Cara kerja", "How it works")}</a>
+            <a href="#price">{t("Harga", "Pricing")}</a>
+          </div>
+        )}
         <nav>
           {!wedding && (
             <button
@@ -344,7 +400,7 @@ export default function Page() {
                   })
                 }
               >
-                Dashboard
+                {wedding ? "Undangan saya" : t("CV saya", "My CVs")}
               </button>
               {home.admin && (
                 <button onClick={() => run(() => settings())}>Admin</button>
@@ -358,12 +414,12 @@ export default function Page() {
                   })
                 }
               >
-                {t("Keluar", "Logout")}
+                {t("Keluar", "Sign out")}
               </button>
             </>
           ) : (
-            <button className="quiet" onClick={() => login(view === "edit")}>
-              {t("Masuk", "Sign in")} ↗
+            <button onClick={() => login(view === "edit")}>
+              {t("Masuk", "Sign in")}
             </button>
           )}
         </nav>
@@ -374,7 +430,7 @@ export default function Page() {
         )}
         {view === "login" && (
           <form
-            className="panel max-w-md mx-auto"
+            className="panel account max-w-md mx-auto"
             onSubmit={(e) => {
               e.preventDefault();
               const b = new FormData(
@@ -403,41 +459,79 @@ export default function Page() {
               });
             }}
           >
-            <h2>{t("Masuk atau daftar", "Sign in or register")}</h2>
+            <small>{brand}</small>
+            <h2>{t("Masuk atau daftar", "Sign in or create an account")}</h2>
+            <p>
+              {t(
+                "Satu akun untuk JanjiKita dan KarirReady. Gunakan email dan kata sandi yang sama di kedua situs.",
+                "One account works on both JanjiKita and KarirReady. Use the same email and password on either site.",
+              )}
+            </p>
             <label>
               Email
               <Input name="email" type="email" required />
             </label>
             <label>
-              Password
+              {t(
+                "Kata sandi (minimal 8 karakter)",
+                "Password (at least 8 characters)",
+              )}
               <Input name="password" type="password" required minLength={8} />
             </label>
             <button>{t("Masuk", "Sign in")}</button>
             <button className="quiet" name="signup" value="1">
-              {t("Daftar", "Register")}
+              {t("Belum punya akun? Daftar", "Create an account")}
             </button>
           </form>
         )}
         {view === "home" && home && (
           <>
-            <div className="row">
-              <h2>Dashboard</h2>
+            <div className="row dashboardTitle">
+              <h2>{wedding ? "Undangan saya" : t("CV saya", "My CVs")}</h2>
               <button onClick={() => edit(0)}>
-                + {t("Buat baru", "Create")}
+                + {wedding ? "Buat undangan" : t("Buat CV", "New CV")}
               </button>
             </div>
-            {home.docs.map((x) => (
-              <div key={x.id} className="panel">
+            {!home.docs.length && (
+              <div className="empty">
                 <h3>
-                  {x.data.name} · {x.data.theme}
+                  {wedding
+                    ? "Belum ada undangan"
+                    : t("Belum ada CV", "No CVs yet")}
                 </h3>
                 <p>
-                  {x.slug || x.data.role} · {x.status}{" "}
-                  {x.amount ? money(x.amount) : ""}
+                  {t(
+                    "Pilih desain untuk memulai draf pertama. Draf yang kamu simpan akan muncul di sini.",
+                    "Choose a design to get started. Saved drafts will appear here.",
+                  )}
                 </p>
+                <button className="quiet" onClick={() => go("hero")}>
+                  {t("Lihat desain", "Explore designs")} →
+                </button>
+              </div>
+            )}
+            {home.docs.map((x) => (
+              <div key={x.id} className="panel document">
+                <div>
+                  <h3>
+                    {x.data.name}
+                    {wedding ? " & " + x.data.partner : ""} · {x.data.theme}
+                  </h3>
+                  <p>
+                    {x.slug || x.data.role}{" "}
+                    <span className={"pill " + x.status}>
+                      {statusName(x.status)}
+                    </span>{" "}
+                    {x.amount ? money(x.amount) : ""}
+                  </p>
+                </div>
                 <div className="row">
                   <button onClick={() => edit(0, x)}>
-                    Edit / {wedding ? "Bagikan" : "PDF"}
+                    {x.status === "paid"
+                      ? wedding
+                        ? "Edit dan bagikan"
+                        : t("Edit dan unduh", "Edit and download")
+                      : t("Buka editor", "Open editor")}
                   </button>
                   {wedding && (
                     <button
@@ -475,13 +569,30 @@ export default function Page() {
           </div>
         )}
         {view === "edit" && (
-          <div className="split">
+          <div className={preview ? "split showPreview" : "split"}>
+            <div className="toolbar">
+              {[false, true].map((mode) => (
+                <button
+                  key={String(mode)}
+                  aria-pressed={preview === mode}
+                  className={preview === mode ? "" : "quiet"}
+                  onClick={() => {
+                    setPreview(mode);
+                    window.scrollTo(0, 0);
+                  }}
+                >
+                  {mode ? t("Pratinjau", "Preview") : "Editor"}
+                </button>
+              ))}
+            </div>
             <div className="panel controls">
               <h2>
-                {wedding ? "Rancang undangan" : t("Susun CV", "CV builder")}
+                {wedding
+                  ? "Undangan kalian"
+                  : t("Susun CV kamu", "Build your CV")}
               </h2>
               <label>
-                Template
+                {t("Desain", "Layout")}
                 <select
                   value={d.theme}
                   onChange={(e) => set({ ...d, theme: e.target.value })}
@@ -516,16 +627,19 @@ export default function Page() {
                     <option value="+08:00">WITA</option>
                     <option value="+09:00">WIT</option>
                   </select>
-                  {field("place", "Nama dan alamat lokasi")}
+                  {field("place", "Nama tempat dan alamat acara")}
                   {field("intro", "Pembuka", "area")}
                   {field(
                     "gift",
-                    "Amplop digital · bank, nomor & penerima",
+                    "Amplop digital · bank, nomor rekening, dan nama penerima",
                     "area",
                   )}
                   {home ? (
                     <>
-                      <p>Media yang diunggah bersifat publik.</p>
+                      <p>
+                        Siapa pun yang memiliki tautan file dapat membuka foto
+                        dan musik yang kamu unggah.
+                      </p>
                       {file("Galeri · tambah foto", "photo", (x) =>
                         set({
                           ...d,
@@ -539,20 +653,27 @@ export default function Page() {
                         className="quiet"
                         onClick={() => set({ ...d, music: "", photos: "" })}
                       >
-                        Lepas semua media
+                        Hapus foto dan musik dari undangan
                       </button>
                     </>
                   ) : (
                     <button onClick={() => login(true)}>
-                      Masuk untuk unggah galeri & musik
+                      Masuk untuk menambahkan foto dan musik
                     </button>
                   )}
                 </>
               ) : (
                 <>
-                  {field("role", t("Posisi", "Target role"))}
-                  {field("contact", t("Kontak", "Contact"))}
-                  {field("intro", t("Profil", "Summary"), "area")}
+                  {field("role", t("Posisi yang dilamar", "Target role"))}
+                  {field(
+                    "contact",
+                    t("Email, telepon, dan kota", "Email, phone and city"),
+                  )}
+                  {field(
+                    "intro",
+                    t("Ringkasan profil", "Professional summary"),
+                    "area",
+                  )}
                   {field(
                     "experience",
                     t("Pengalaman kerja", "Experience"),
@@ -565,24 +686,60 @@ export default function Page() {
                     t("Sertifikasi & proyek", "Certifications & projects"),
                     "area",
                   )}
+                  <small className="sectionName">
+                    {t("Cek kata kunci ATS", "ATS keyword check")}
+                  </small>
                   {field(
                     "job",
                     t("Deskripsi lowongan", "Job description"),
                     "area",
                   )}
-                  <h3>ATS · {analysis.percent ?? "—"}% </h3>
-                  <p>
-                    {t(
-                      "Estimasi kecocokan kata kunci. Belum ditemukan",
-                      "Keyword match estimate. Missing",
-                    )}{" "}
-                    — {analysis.missing.join(", ") || "—"}
-                  </p>
+                  <div className="ats">
+                    <h3>
+                      {analysis.percent === null
+                        ? t("Cek kecocokan CV", "Check your CV")
+                        : t("Kecocokan kata kunci", "Keyword match") +
+                          " · " +
+                          analysis.percent +
+                          "%"}
+                    </h3>
+                    {analysis.percent !== null && (
+                      <progress
+                        aria-label={t("Kecocokan", "Match")}
+                        max="100"
+                        value={analysis.percent}
+                      />
+                    )}
+                    <p>
+                      {analysis.percent === null
+                        ? t(
+                            "Tempel deskripsi lowongan di atas untuk membandingkan kata kuncinya dengan isi CV.",
+                            "Paste a job description above to compare its keywords with your CV.",
+                          )
+                        : analysis.missing.length
+                          ? t("Belum ada di CV", "Missing from your CV") +
+                            " — " +
+                            analysis.missing.join(", ")
+                          : t(
+                              "Semua kata kunci ditemukan di CV.",
+                              "All keywords appear in your CV.",
+                            )}
+                    </p>
+                    <p>
+                      {t(
+                        "Persentase ini hanya mengukur kecocokan kata, bukan peluang lolos seleksi.",
+                        "This measures keyword overlap, not your chances of getting hired.",
+                      )}
+                    </p>
+                  </div>
                 </>
               )}
+              <small className="sectionName">
+                {t("Bantuan AI", "AI writing tools")}
+              </small>
               <p className="text-xs">
                 {t(
-                  "Fitur AI mengirim isi formulir yang relevan ke OpenAI.",
+                  "Saat kamu memakai AI, kami mengirim bagian formulir yang diperlukan ke OpenAI. Periksa hasilnya sebelum digunakan.",
                   "AI sends relevant form content to OpenAI.",
                 )}
               </p>
@@ -590,7 +747,7 @@ export default function Page() {
                 <button className="quiet" onClick={() => ai(false)}>
                   ✧{" "}
                   {wedding
-                    ? "Buat pembuka AI"
+                    ? "Tulis pembuka dengan AI"
                     : t("Perbaiki profil", "Improve summary")}
                 </button>
                 {!wedding && (
@@ -620,7 +777,7 @@ export default function Page() {
                 field("letter", t("Surat lamaran", "Cover letter"), "area")}
               <div className="row">
                 <button onClick={() => run(() => save(false))}>
-                  {t("Simpan", "Save")}
+                  {t("Simpan perubahan", "Save changes")}
                 </button>
                 {current?.status === "paid" ? (
                   !wedding && (
@@ -650,7 +807,8 @@ export default function Page() {
                   <p>{t("Menunggu verifikasi", "Pending review")}</p>
                 ) : (
                   <button onClick={() => run(() => save(true))}>
-                    {t("Bayar", "Pay")} · {money(price)}
+                    {t("Lanjut ke pembayaran", "Continue to payment")} ·{" "}
+                    {money(price)}
                   </button>
                 )}
               </div>
@@ -680,13 +838,22 @@ export default function Page() {
                           )
                         }
                       >
-                        Bagikan via WhatsApp ↗
+                        Kirim lewat WhatsApp ↗
                       </a>
                     </p>
                   </>
                 )}
             </div>
-            <div className={current?.status === "paid" ? "printable" : ""}>
+            <div
+              className={
+                current?.status === "paid"
+                  ? "previewSide printable"
+                  : "previewSide"
+              }
+            >
+              <small>
+                {t("Pratinjau", "Live preview")} · {d.theme}
+              </small>
               <Preview d={d} paid={current?.status === "paid"} guest={guest} />
             </div>
           </div>
@@ -696,13 +863,14 @@ export default function Page() {
             <button className="quiet" onClick={() => go("edit")}>
               ← Editor
             </button>
+            <small>{t("Total pembayaran", "Amount due")}</small>
             <h2>
               {amount
                 ? money(amount)
                 : t("Hitung harga sebelum membayar", "Calculate before paying")}
             </h2>
             <label>
-              Voucher
+              {t("Kode voucher (opsional)", "Voucher code (optional)")}
               <Input
                 value={voucher}
                 onChange={(e) => {
@@ -721,16 +889,32 @@ export default function Page() {
                 )
               }
             >
-              {t("Hitung harga", "Calculate")}
+              {t("Terapkan kode", "Apply code")}
             </button>
+            {(home.bank || home.qr) && (
+              <p>
+                {t(
+                  "Bayar sesuai total di atas, lalu unggah bukti pembayaran untuk diperiksa admin.",
+                  "Pay the amount shown above, then upload your receipt for review.",
+                )}
+              </p>
+            )}
             <p className="wrap">{home.bank}</p>
             {home.qr && <img width="320" alt="QRIS" src={asset(home.qr)} />}
             {!home.qr && !home.bank ? (
-              <p>{t("Pembayaran belum tersedia", "Payment unavailable")}</p>
+              <p>
+                {t(
+                  "Pembayaran belum tersedia. Draf kamu sudah tersimpan. Silakan kembali nanti.",
+                  "Payments are unavailable. Your draft is saved. Please try again later.",
+                )}
+              </p>
             ) : (
               <>
                 {file(
-                  t("Bukti transfer / QRIS", "Payment proof"),
+                  t(
+                    "Unggah bukti transfer atau pembayaran QRIS",
+                    "Upload proof of payment",
+                  ),
                   "proof",
                   receipt,
                 )}
@@ -752,9 +936,13 @@ export default function Page() {
         )}
         {view === "admin" && admin && (
           <>
-            <h2>
-              {admin.sales.count} transaksi · {money(admin.sales.total)}
-            </h2>
+            <div className="summary">
+              <small>{t("Total penjualan", "Total sales")}</small>
+              <h2>{money(admin.sales.total)}</h2>
+              <p>
+                {admin.sales.count} {t("transaksi lunas", "paid orders")}
+              </p>
+            </div>
             <form
               key={JSON.stringify(admin.config)}
               className="panel"
@@ -767,17 +955,17 @@ export default function Page() {
                       bank: b.get("bank"),
                       price: Number(b.get("price")),
                       qr,
-                      vouchers: JSON.parse(String(b.get("vouchers"))),
+                      vouchers: parseVouchers(String(b.get("vouchers")), en),
                     },
                   });
                   await refresh();
                   await settings();
-                  say("Tersimpan");
+                  say(t("Pengaturan disimpan", "Settings saved"));
                 });
               }}
             >
               <label>
-                Harga
+                {t("Harga (rupiah)", "Price (IDR)")}
                 <Input
                   name="price"
                   type="number"
@@ -785,16 +973,39 @@ export default function Page() {
                 />
               </label>
               <label>
-                Bank, nomor dan pemilik
-                <textarea name="bank" defaultValue={admin.config.bank} />
-              </label>
-              <label>
-                Voucher JSON · kode huruf besar dan diskon persen
+                {t(
+                  "Nama bank, nomor rekening, dan nama pemilik",
+                  "Bank name, account number and holder",
+                )}
                 <textarea
-                  name="vouchers"
-                  defaultValue={JSON.stringify(admin.config.vouchers)}
+                  name="bank"
+                  maxLength={500}
+                  defaultValue={admin.config.bank}
+                  placeholder={t(
+                    "Informasi ini akan tampil saat pelanggan membayar.",
+                    "Customers will see these details at checkout.",
+                  )}
                 />
               </label>
+              <label>
+                {t(
+                  "Kode voucher dan diskon (%)",
+                  "Voucher codes and discounts (%)",
+                )}
+                <textarea
+                  name="vouchers"
+                  placeholder={t("Contoh: HEMAT 10", "Example: SAVE 10")}
+                  defaultValue={Object.entries(admin.config.vouchers)
+                    .map(([code, discount]) => code + " " + discount)
+                    .join("\n")}
+                />
+              </label>
+              <p className="text-sm">
+                {t(
+                  "Tulis satu kode per baris, diikuti spasi dan angka 1–99. Kosongkan untuk menonaktifkan semua voucher.",
+                  "Use one code per line followed by a space and a number from 1 to 99. Leave blank to disable all vouchers.",
+                )}
+              </p>
               {file("QRIS", "qr", image)}
               {qr && (
                 <>
@@ -804,16 +1015,28 @@ export default function Page() {
                     className="quiet"
                     onClick={() => image("")}
                   >
-                    Lepas QRIS
+                    {t(
+                      "Hapus QRIS dari halaman pembayaran",
+                      "Remove QRIS from checkout",
+                    )}
                   </button>
                 </>
               )}
-              <button>Simpan pengaturan</button>
+              <button>{t("Simpan pengaturan", "Save settings")}</button>
             </form>
+            <h3>{t("Riwayat pembayaran", "Payment history")}</h3>
+            {!admin.orders.length && (
+              <p>
+                {t(
+                  "Belum ada pembayaran untuk diperiksa.",
+                  "No payments to review.",
+                )}
+              </p>
+            )}
             {admin.orders.map((o) => (
               <section key={o.id} className="panel">
                 <h3>
-                  {money(o.amount)} · {o.status} · {o.voucher}
+                  {money(o.amount)} · {statusName(o.status)} {o.voucher}
                 </h3>
                 <p>
                   {o.id} · {o.created} · {o.owner}
@@ -833,22 +1056,40 @@ export default function Page() {
                       })
                     }
                   >
-                    Buka bukti
+                    {t("Lihat bukti pembayaran", "View receipt")}
                   </button>
                   {o.status === "pending" &&
                     ["paid", "rejected"].map((status) => (
                       <button
-                        key={status}
+                        key={
+                          status === "paid"
+                            ? t("Konfirmasi pembayaran", "Confirm payment")
+                            : t("Tolak bukti", "Reject proof")
+                        }
                         onClick={() =>
                           run(async () => {
-                            if (confirm(status + "?")) {
+                            if (
+                              confirm(
+                                status === "paid"
+                                  ? t(
+                                      "Dana sudah masuk dan sesuai dengan tagihan?",
+                                      "Have you received the correct amount?",
+                                    )
+                                  : t(
+                                      "Tolak bukti dan minta pelanggan mengunggah ulang?",
+                                      "Reject this receipt and request another?",
+                                    ),
+                              )
+                            ) {
                               await api("verify", { id: o.id, status });
                               await settings(offset);
                             }
                           })
                         }
                       >
-                        {status}
+                        {status === "paid"
+                          ? t("Konfirmasi pembayaran", "Confirm payment")
+                          : t("Tolak bukti", "Reject proof")}
                       </button>
                     ))}
                 </div>

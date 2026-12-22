@@ -98,3 +98,14 @@ test("API rejects unauthenticated, non-admin and over-limit requests", async (t)
   limited = true;
   assert.equal((await call("home", true)).status, 429);
 });
+
+import { parseVouchers } from "./app/vouchers.ts";
+test("admin voucher fields round-trip without exposing JSON", () => {
+  assert.deepEqual(parseVouchers("hemat 10%\nPROMO-2 25"), {
+    HEMAT: 10,
+    "PROMO-2": 25,
+  });
+  assert.deepEqual(parseVouchers("   "), {});
+  for (const invalid of ["SAVE 0", "a 100", "a 20\nA 10", "a 1 2"])
+    assert.throws(() => parseVouchers(invalid));
+});

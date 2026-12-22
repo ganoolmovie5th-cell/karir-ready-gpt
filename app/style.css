@@ -1,272 +1,526 @@
 @import "tailwindcss";
 :root {
-  font-family: Arial, sans-serif;
-  color: #112746;
-  background: #f7faff;
-  --accent: #1855db;
-  --muted: #50627a;
+  --accent: #194ed4;
+  --muted: #4d607b;
+  --line: #dfe6f2;
+  --wash: #edf4ff;
   --panel: white;
-  --line: #dce4ef;
+  background: white;
+  color: #0e2443;
+  font-family: "Avenir Next", Inter, Arial, sans-serif;
 }
-.wedding {
-  background: #fcf9f1;
-  color: #294837;
-  --accent: #41634f;
-  --muted: #656c60;
-  --line: #e4dfcf;
-  --panel: #fffef9;
+body {
+  background: #f6f9fe;
+  min-height: 100vh;
+}
+body:has(.hero) {
+  background: #fff;
+}
+body.wedding {
+  --accent: #285342;
+  --muted: #59665b;
+  --line: #dedfd1;
+  --panel: #fffefb;
+  --wash: #edf1e7;
+  background: #fbfaf4;
+  color: #243f33;
 }
 main {
-  max-width: 1180px;
+  width: min(90%, 1160px);
   margin: auto;
-  padding: 0 4% 70px;
+  padding-bottom: 60px;
 }
 header,
 nav,
-.row {
+.row,
+.logo,
+.links,
+footer,
+#price,
+.caption,
+.match,
+.download,
+.toolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 14px;
+}
+header,
+footer,
+#price,
+.caption,
+.toolbar {
+  justify-content: space-between;
 }
 header {
-  justify-content: space-between;
-  padding: 22px 0;
+  min-height: 86px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
-.logo {
-  font-weight: 800;
+nav,
+.row,
+header {
+  flex-wrap: wrap;
+}
+header button.logo {
+  padding: 0;
+  color: inherit;
+  gap: 9px;
   font-size: 25px;
-  letter-spacing: -1px;
-  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: -1.3px;
 }
-.logo i,
-i,
-small {
+.wedding header button.logo {
+  font: italic 32px Georgia;
+  letter-spacing: -1.6px;
+}
+.links {
+  gap: 32px;
+}
+a {
   color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
-.wedding .logo,
-.wedding h1,
-.wedding h2,
-.wedding .tiles span {
-  font-family: Georgia, serif;
-  font-weight: 400;
-}
-.wedding .logo {
-  font-size: 31px;
-  font-style: italic;
-}
-.wedding small,
-.wedding .logo i {
-  color: #92703d;
-}
-small {
-  font: bold 11px Arial;
-  letter-spacing: 2px;
-}
-button,
-.button {
-  background: var(--accent);
-  color: white;
-  border-radius: 10px;
-  padding: 12px 20px;
-  font-weight: bold;
+.links a,
+footer a {
   font-size: 14px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+}
+.links a:hover,
+footer a:hover {
+  text-decoration: underline;
+}
+button {
   cursor: pointer;
-  transition: 0.2s;
+  border-radius: 11px;
+  background: var(--accent);
+  padding: 12px 20px;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    filter 0.2s;
 }
 .wedding button {
   border-radius: 30px;
 }
-button:hover,
-.button:hover {
-  filter: brightness(0.92);
+button:hover {
+  filter: brightness(0.94);
   transform: translateY(-2px);
 }
 button:disabled {
-  opacity: 0.5;
-  cursor: wait;
+  opacity: 0.56;
+  cursor: not-allowed;
+  transform: none;
 }
-button.quiet,
-nav a {
-  background: transparent;
-  color: var(--accent);
+button.quiet {
   padding: 9px;
-  font-size: 14px;
+  color: var(--accent);
+  background: transparent;
 }
-a {
-  text-decoration: underline;
+header nav button:not(.quiet) {
+  padding: 10px 21px;
 }
-.hero,
-.split {
+:focus-visible {
+  outline: 3px solid #4894de;
+  outline-offset: 3px;
+}
+small {
+  font: 700 11px Arial;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.wedding small {
+  color: #8a662f;
+}
+h1,
+h2 {
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+.wedding h2,
+.wedding h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+.hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5%;
   align-items: center;
+  padding: 24px 0 62px;
 }
-.hero {
-  min-height: 540px;
-  padding: 30px 0 60px;
+.pitch {
+  padding: 32px 0;
+}
+.pitch small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pitch small:before {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: currentColor;
 }
 h1 {
-  font-size: clamp(44px, 5.7vw, 78px);
-  font-weight: 750;
-  letter-spacing: -0.06em;
-  line-height: 1.05;
-  margin: 23px 0;
+  font-size: clamp(45px, 5.45vw, 74px);
+  line-height: 1.06;
+  font-weight: 800;
+  margin: 24px 0;
+}
+h1 i {
+  font-style: normal;
+  color: var(--accent);
 }
 .wedding h1 {
-  font-size: clamp(55px, 6.2vw, 86px);
-  letter-spacing: -0.045em;
+  font-size: clamp(54px, 6.25vw, 87px);
+  line-height: 1.02;
 }
-.hero p {
-  max-width: 430px;
+.wedding h1 i {
+  font-style: italic;
+  color: #56745b;
+}
+.pitch > p,
+#price p,
+.steps p {
   color: var(--muted);
-  line-height: 1.75;
-  margin: 18px 0;
+  line-height: 1.7;
+  max-width: 46ch;
+  font-size: 17px;
 }
-.hero button {
-  padding: 16px 28px;
+.pitch .row {
+  margin: 30px 0 18px;
+  gap: 24px;
+}
+.pitch button,
+#price button {
   font-size: 16px;
+  padding: 16px 25px;
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--accent) 14%, transparent);
 }
-.art {
-  height: 445px;
+.pitch button span {
+  margin-left: 12px;
+}
+.pitch a {
+  font-size: 14px;
+  font-weight: 600;
+}
+.cost {
+  color: var(--muted);
+  font-size: 14px;
+}
+.cost b {
+  color: var(--accent);
+}
+.photo,
+.demo {
   position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.07;
+}
+.photo {
+  overflow: hidden;
+  border-radius: 48% 48% 12px 12px / 45% 45% 12px 12px;
+  background: #e3e2d5;
+  box-shadow: 0 12px 32px #413b2710;
+}
+.photo img {
+  object-fit: cover;
+}
+.photo:after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #fffbedb0;
+  border-radius: inherit;
+}
+.demo {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(#cfddff, transparent 70%),
-    radial-gradient(#aec6ff 1px, transparent 1px) 0 0/17px 17px;
-  border-radius: 40px;
+    radial-gradient(#aecbff 1px, transparent 1.2px) 0 0/19px 19px,
+    linear-gradient(140deg, #edf5ff, #dceaff);
+  border-radius: 28px;
+  font-size: clamp(10px, 1.05vw, 14px);
 }
-.wedding .art {
-  background: radial-gradient(ellipse, #ded9c6, transparent 70%);
+.sample {
+  width: 65%;
+  position: relative;
+  background: white;
+  padding: 6%;
+  border-radius: 9px;
+  box-shadow: 0 16px 45px #14397429;
+  transform: rotate(5deg);
 }
-.card,
-.paper,
-.envelope,
-.badge,
-.seal,
-.pdf {
+.demo:before {
   position: absolute;
-  box-shadow: 0 20px 45px #1e30282b;
+  content: "";
+  inset: 12% 21%;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #447cf0, #1347cb);
+  transform: rotate(-9deg);
 }
-.envelope {
-  width: 69%;
-  height: 81%;
-  background: linear-gradient(145deg, #90a58c, #526e59);
-  transform: rotate(-17deg);
-  border: 1px solid #acbaa6;
+.sampleHead {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1em;
 }
-.card {
-  background: #fffdf6;
-  width: 62%;
-  height: 88%;
-  outline: 1px solid #c5a571;
-  outline-offset: -12px;
-  transform: rotate(8deg);
+.sampleHead strong {
+  font-size: 1.8em;
+  letter-spacing: -0.06em;
+}
+.sampleHead div {
+  font-weight: 600;
+  color: #546887;
+}
+.sample > div + div {
+  margin-top: 1em;
+}
+.sample b {
+  color: var(--accent);
+  font-size: 0.87em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.sample p {
+  font-size: 0.82em;
+  margin-top: 0.45em;
+  font-weight: 600;
+}
+.sample span {
+  float: right;
+  color: var(--muted);
+}
+.sample hr,
+.mini hr {
+  border: none;
+  background: #dbe3ee;
+  height: 0.32em;
+  border-radius: 4px;
+  margin: 0.4em 0;
+}
+.sample hr:last-child,
+.mini hr:last-child {
+  width: 60%;
+}
+mark {
+  background: #d4f6e9;
+  color: #006345;
+  padding: 0.1em;
+}
+.download,
+.match {
+  position: absolute;
+  border-radius: 15px;
+  box-shadow: 0 12px 28px #042c6524;
+}
+.download {
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  padding: 0.85em 1.15em;
+  top: 16%;
+  right: 5%;
+  gap: 9px;
+}
+.match {
+  left: 2%;
+  bottom: 9%;
+  padding: 1em;
+  background: white;
+  gap: 1em;
+}
+.match p {
+  font-size: 0.84em;
+  color: var(--muted);
+}
+.meter {
+  width: 4em;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #007657;
+  font-weight: bold;
+  background:
+    radial-gradient(white 55%, transparent 57%),
+    conic-gradient(#00aa79 75%, #e3f4f0 0);
+  border-radius: 50%;
+}
+.gallery,
+#steps {
+  padding: 54px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+.gallery h2,
+#steps h2,
+#price h2 {
+  font-size: clamp(30px, 3.3vw, 44px);
+  margin: 12px 0 28px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+.tiles button,
+.wedding .tiles button {
+  border-radius: 14px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 6px;
+  text-align: left;
+  color: inherit;
+}
+.tiles button:hover {
+  box-shadow: 0 14px 24px #17254112;
+  transform: translateY(-5px);
+  filter: none;
+  border-color: var(--accent);
+}
+.mini {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.09;
+  background: #eef3fb;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: clamp(8px, 0.78vw, 11px);
+}
+.mini > div {
+  background: white;
+  width: 75%;
+  padding: 9%;
+  box-shadow: 0 6px 16px #12234617;
+  line-height: 1.2;
+}
+.mini b {
+  font-size: 1.25em;
+}
+.mini p {
+  margin: 4px 0 10px;
+}
+.mini strong {
+  display: block;
+  margin: 10px 0 4px;
+}
+.t1 .mini strong {
+  text-transform: uppercase;
+}
+.t2 .mini {
+  text-align: center;
+  background: #e4f5ef;
+}
+.t4 .mini {
+  background: #f1edfa;
+}
+.t4 .mini strong {
+  border-left: 3px solid;
+  padding-left: 6px;
+}
+.wedding .mini {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-}
-.card h2 {
-  font: italic 49px/0.95 Georgia;
+  gap: 10px;
+  background: var(--bg);
   text-align: center;
-  margin: 28px 0;
 }
-.card i {
-  font-size: 32px;
-  color: #ac894c;
+.mini span {
+  font: italic clamp(17px, 1.9vw, 26px)/1.03 Georgia;
+}
+.mini em {
+  display: block;
+  font-size: 0.73em;
+  margin: 0.2em 0;
+}
+.wedding .mini small {
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  color: inherit;
 }
 .sprig {
   position: absolute;
   width: 42%;
-  left: -5%;
-  top: -4%;
-  color: #728569;
+  left: -6%;
+  top: -6%;
+  color: currentColor;
   transform: rotate(80deg);
   pointer-events: none;
 }
-.card svg:last-child {
-  inset: auto -5% -4% auto;
-  transform: rotate(260deg);
+.mini .sprig {
+  opacity: 0.48;
 }
-.seal {
-  bottom: 12%;
-  left: 10%;
-  border-radius: 100%;
-  background: linear-gradient(45deg, #987038, #e6c68a);
-  border: 5px double #bd985e;
-  color: #fff0bc;
-  font: italic 38px Georgia;
-  padding: 5px 18px;
+:is(.t1, .t4, .t8) .mini {
+  outline: 1px solid #b29156;
+  outline-offset: -9px;
 }
-.paper {
-  width: 66%;
-  background: white;
-  transform: rotate(6deg);
-  padding: 8%;
-  border-top: 7px solid #235ace;
-  font-size: 12px;
+:is(.t1, .t3, .t8) .mini .sprig {
+  display: none;
 }
-.paper strong {
-  font-size: 24px;
+:is(.t3, .t6, .t9) .mini span {
+  font: 500 clamp(15px, 1.4vw, 20px) Arial;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
 }
-.paper div {
-  margin-top: 14px;
+.caption {
+  padding: 12px 8px 6px;
+  gap: 4px;
+  font: 600 14px Arial;
 }
-.paper hr {
-  border: 2px solid #e1e8f3;
-  margin: 6px 0;
+.caption span {
+  color: var(--accent);
 }
-.paper hr:last-child {
-  width: 64%;
-}
-.badge,
-.pdf {
-  padding: 14px 20px;
-  border-radius: 14px;
-  background: white;
-  font-weight: bold;
-  left: 0;
-  bottom: 20%;
-}
-.badge span {
-  color: #008465;
-}
-.pdf {
-  left: auto;
-  right: 0;
-  top: 15%;
-  bottom: auto;
-  background: #1855db;
-  color: white;
-}
-.tiles {
+.steps {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
-  margin-top: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
 }
-.tiles button,
-.invite,
-.cv {
-  background: var(--bg, white);
-  color: var(--ink, #173d75);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+.steps i {
+  font: italic 27px Georgia;
+  color: var(--accent);
 }
-.tiles span {
-  display: block;
-  font-size: 32px;
-  margin: 15px auto;
+.steps h3 {
+  margin: 12px 0 5px;
 }
-.tiles button {
-  padding: 15px 4px;
-  font-size: 12px;
+.steps p,
+#price p {
+  font-size: 15px;
+}
+#price {
+  padding: 5%;
+  background: var(--wash);
+  border-radius: 22px;
+  gap: 20px;
+}
+#price h2 {
+  margin-bottom: 10px;
+}
+#price span {
+  font: 500 16px Arial;
+  letter-spacing: normal;
+}
+footer {
+  margin-top: 38px;
+  color: var(--muted);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.cv,
+.invite {
+  color: var(--ink);
 }
 .t0 {
   --ink: #2154ae;
@@ -469,31 +723,6 @@ audio {
   border-radius: 12px;
   z-index: 9;
 }
-@media (max-width: 760px) {
-  .hero,
-  .split {
-    display: block;
-  }
-  .art {
-    height: 380px;
-    margin-top: 36px;
-  }
-  .tiles {
-    grid-template-columns: 1fr 1fr;
-  }
-  header {
-    gap: 6px;
-  }
-  nav {
-    gap: 4px;
-  }
-  .logo {
-    font-size: 21px;
-  }
-  .hero {
-    padding-top: 12px;
-  }
-}
 @media print {
   @page {
     size: A4;
@@ -525,11 +754,370 @@ audio {
     display: block;
   }
 }
-header button.logo {
-  font-size: 25px;
-  padding: 0;
-  color: inherit;
+.panel {
+  box-shadow: 0 6px 25px #12243d05;
 }
-.wedding header button.logo {
-  font-size: 31px;
+.panel p {
+  line-height: 1.65;
+  color: var(--muted);
+}
+.panel h2 {
+  margin-bottom: 10px;
+}
+.panel label {
+  font-weight: 600;
+}
+.panel input,
+.panel textarea,
+.panel select {
+  font-size: 15px;
+  padding: 12px 14px;
+  border-color: var(--line);
+  height: auto;
+}
+.panel textarea {
+  resize: vertical;
+}
+.panel input:focus,
+.panel textarea:focus {
+  border-color: var(--accent);
+}
+.panel input[type="file"]::file-selector-button {
+  background: var(--wash);
+  color: var(--accent);
+  border: 0;
+  padding: 7px 10px;
+  margin-right: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.panel .sectionName {
+  display: block;
+  margin-top: 32px;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+}
+.panel .row {
+  gap: 8px;
+}
+.account {
+  margin: 7vh auto;
+  padding: 36px;
+}
+.account > button {
+  width: 100%;
+}
+.dashboardTitle {
+  margin: 38px 0 20px;
+  justify-content: space-between;
+}
+.document {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.document .row {
+  margin: 0;
+}
+.pill {
+  font-size: 12px;
+  background: var(--wash);
+  color: var(--accent);
+  border-radius: 24px;
+  padding: 5px 10px;
+  display: inline-block;
+}
+.rejected {
+  color: #a73b20;
+  background: #fff0ec;
+}
+.paid {
+  color: #086346;
+  background: #e7f9ef;
+}
+.empty {
+  background: var(--wash);
+  padding: 40px;
+  text-align: center;
+  border-radius: 18px;
+  margin: 22px 0;
+}
+.summary {
+  padding: 24px 30px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: white;
+}
+.summary small {
+  color: white;
+}
+.summary h2 {
+  margin-top: 9px;
+}
+.ats {
+  padding: 18px;
+  background: var(--wash);
+  border-radius: 14px;
+}
+.ats p {
+  font-size: 14px;
+  margin-top: 8px;
+  max-height: 12em;
+  overflow: auto;
+}
+.ats progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  accent-color: #048765;
+  margin-top: 12px;
+}
+@media screen {
+  .previewSide {
+    position: sticky;
+    top: 16px;
+    min-width: 0;
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .previewSide > small {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+  }
+  .previewSide article {
+    margin-bottom: 0;
+  }
+  .toolbar {
+    display: none;
+  }
+  .notice {
+    max-width: 92%;
+    width: max-content;
+    max-height: 42vh;
+    overflow: auto;
+  }
+}
+@media (max-width: 960px) {
+  .links {
+    gap: 14px;
+  }
+  .links a {
+    font-size: 13px;
+  }
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .hero {
+    gap: 3%;
+  }
+  .pitch .row {
+    gap: 16px;
+  }
+  .demo {
+    aspect-ratio: 0.94;
+  }
+  .mini {
+    font-size: 11px;
+  }
+  .mini span {
+    font-size: 26px;
+  }
+}
+@media screen and (max-width: 760px) {
+  main {
+    width: 91%;
+    padding-bottom: 34px;
+  }
+  header {
+    min-height: 70px;
+    gap: 8px;
+    padding: 12px 0;
+    margin-bottom: 14px;
+  }
+  header button.logo {
+    font-size: 20px;
+    gap: 5px;
+  }
+  .wedding header button.logo {
+    font-size: 26px;
+  }
+  .logo svg {
+    width: 29px;
+    height: 29px;
+  }
+  nav {
+    gap: 5px;
+  }
+  header nav button:not(.quiet),
+  nav button.quiet {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .links {
+    display: none;
+  }
+  .hero,
+  .steps,
+  .split,
+  #price {
+    display: block;
+  }
+  .hero {
+    padding: 0 0 34px;
+  }
+  .pitch {
+    padding: 26px 0 34px;
+  }
+  .pitch small {
+    letter-spacing: 1.45px;
+    font-size: 10px;
+  }
+  h1 {
+    font-size: clamp(40px, 11.6vw, 64px);
+    margin: 19px 0;
+  }
+  .wedding h1 {
+    font-size: clamp(47px, 13.4vw, 72px);
+  }
+  .pitch > p {
+    font-size: 16px;
+  }
+  .pitch .row {
+    margin: 23px 0 15px;
+    gap: 20px;
+  }
+  .pitch button {
+    font-size: 14px;
+    padding: 14px 18px;
+  }
+  .cost {
+    font-size: 13px;
+  }
+  .demo,
+  .photo {
+    max-width: 480px;
+    margin: auto;
+    aspect-ratio: 1.04;
+  }
+  .demo {
+    font-size: clamp(8px, 2.65vw, 12px);
+  }
+  .mini {
+    font-size: clamp(7px, 2vw, 11px);
+  }
+  .mini span {
+    font-size: clamp(18px, 5vw, 25px);
+  }
+  .mini .sprig {
+    width: 36%;
+  }
+  .caption {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery,
+  #steps {
+    padding: 36px 0;
+  }
+  .steps > div + div {
+    margin-top: 24px;
+  }
+  #price {
+    padding: 24px;
+  }
+  #price button {
+    margin-top: 18px;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    gap: 6px;
+    background: var(--wash);
+    padding: 6px;
+    z-index: 5;
+    border-radius: 14px;
+  }
+  .toolbar button {
+    width: 50%;
+    padding: 10px;
+  }
+  .split:not(.showPreview) .previewSide,
+  .showPreview .controls {
+    display: none;
+  }
+  .previewSide {
+    position: static;
+    overflow: visible;
+    max-height: none;
+  }
+  .panel input,
+  .panel textarea,
+  .panel select {
+    font-size: 16px;
+  }
+  .account {
+    padding: 23px;
+    margin-top: 32px;
+  }
+  .panel h2,
+  .summary h2 {
+    font-size: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+  button:hover {
+    transform: none;
+  }
+}
+@media print {
+  .toolbar,
+  .previewSide > small {
+    display: none !important;
+  }
+}
+
+.hint {
+  padding: 15px;
+  margin: 18px 0;
+  background: var(--wash);
+  border-radius: 10px;
+  color: var(--muted);
+}
+.panel input::placeholder,
+.panel textarea::placeholder {
+  color: #657385;
+  opacity: 1;
+}
+.panel textarea[name="vouchers"] {
+  font-family: monospace;
+}
+.controls .row:last-child {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+@media screen and (max-width: 380px) {
+  .pitch .row {
+    gap: 12px;
+  }
+  .pitch button {
+    padding: 13px;
+  }
+  .pitch button span {
+    margin-left: 4px;
+  }
+  .pitch a {
+    font-size: 13px;
+  }
 }
