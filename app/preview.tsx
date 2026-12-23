@@ -161,7 +161,7 @@ export function Preview({
               encodeURIComponent(d.place)
             }
           >
-            Buka Google Maps ↗
+            Buka Google Maps
           </a>
         </>
       )}

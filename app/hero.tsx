@@ -20,17 +20,12 @@ export function Mark() {
         <>
           <rect width="40" height="40" rx="11" fill="#1954db" />
           <path
-            d="M11 29V11m17 0L12 27m8-7 9 9"
+            d="M11 29V11m13 1L12 24m6-6 11 11"
             stroke="white"
             strokeWidth="4"
             strokeLinecap="round"
           />
-          <path
-            d="M21 10h9v9"
-            stroke="#61f0c1"
-            strokeWidth="4"
-            strokeLinejoin="round"
-          />
+          <circle cx="31" cy="9" r="3" fill="#61f0c1" />
         </>
       )}
     </svg>
@@ -85,7 +80,7 @@ function Resume({ en }: { en: boolean }) {
           strokeWidth="2"
           width="18"
         >
-          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+          <path d="M5 2h10l4 4v16H5z M14 2v5h5M8 12h8M8 16h6" />
         </svg>{" "}
         PDF
       </div>
@@ -186,9 +181,7 @@ export function Hero({
                 )}
           </p>
           <div className="row">
-            <button onClick={() => choose(0)}>
-              {action} <span aria-hidden>→</span>
-            </button>
+            <button onClick={() => choose(0)}>{action}</button>
             <a href="#templates">{t("Lihat desain", "Explore designs")}</a>
           </div>
           <div className="cost">
@@ -253,10 +246,7 @@ export function Hero({
                   </div>
                 )}
               </div>
-              <div className="caption">
-                {x}
-                <span>↗</span>
-              </div>
+              <div className="caption">{x}</div>
             </button>
           ))}
         </div>
@@ -299,11 +289,11 @@ export function Hero({
                 )}
           </p>
         </div>
-        <button onClick={() => choose(0)}>{action} →</button>
+        <button onClick={() => choose(0)}>{action}</button>
       </section>
       <footer>
         <b>{brand}</b>
-        <a href="#top">{t("Kembali ke atas", "Back to top")} ↑</a>
+        <a href="#top">{t("Kembali ke atas", "Back to top")}</a>
       </footer>
     </>
   );

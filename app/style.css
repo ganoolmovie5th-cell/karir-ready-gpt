@@ -206,9 +206,6 @@ h1 i {
   padding: 16px 25px;
   box-shadow: 0 5px 12px color-mix(in srgb, var(--accent) 14%, transparent);
 }
-.pitch button span {
-  margin-left: 12px;
-}
 .pitch a {
   font-size: 14px;
   font-weight: 600;
@@ -477,9 +474,6 @@ mark {
   padding: 12px 8px 6px;
   gap: 4px;
   font: 600 14px Arial;
-}
-.caption span {
-  color: var(--accent);
 }
 .steps {
   display: grid;
@@ -1113,9 +1107,6 @@ audio {
   }
   .pitch button {
     padding: 13px;
-  }
-  .pitch button span {
-    margin-left: 4px;
   }
   .pitch a {
     font-size: 13px;
